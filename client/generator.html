@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>AI Generator | EchoTest AI</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <nav class="bg-slate-900 text-white p-4 shadow-lg">
+      <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-tight">
+          EchoTest <span class="text-blue-400">AI</span>
+        </div>
+        <div class="space-x-8 font-medium">
+          <a href="index.html" class="hover:text-blue-400 transition"
+            >Dashboard</a
+          >
+          <a href="generator.html" class="hover:text-blue-400 transition"
+            >AI Generator</a
+          >
+          <a href="repository.html" class="hover:text-blue-400 transition"
+            >Repository</a
+          >
+        </div>
+      </div>
+    </nav>
+    <main class="max-w-4xl mx-auto p-8">
+      <div class="bg-white p-8 rounded-2xl shadow-xl">
+        <h2 class="text-2xl font-bold mb-6">Requirement Transformer</h2>
+        <div class="space-y-4">
+          <input
+            id="feature"
+            type="text"
+            placeholder="Feature Name (e.g., User Login)"
+            class="w-full p-3 border rounded-lg"
+          />
+          <textarea
+            id="requirement"
+            placeholder="Paste requirement description here..."
+            class="w-full p-3 border rounded-lg h-32"
+          ></textarea>
+          <select id="priority" class="w-full p-3 border rounded-lg">
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+          </select>
+          <button
+            onclick="generateTest()"
+            class="w-full bg-blue-600 text-white py-4 rounded-lg font-bold hover:bg-blue-700 shadow-lg transition"
+          >
+            Generate Professional Test Suite
+          </button>
+        </div>
+
+        <div
+          id="result"
+          class="mt-8 hidden p-6 bg-slate-50 rounded-lg border border-dashed border-blue-300"
+        >
+          <h3 class="font-bold text-blue-800 mb-2">Generated Output:</h3>
+          <div id="stepsOutput" class="text-sm text-gray-700 space-y-2"></div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      async function generateTest() {
+        const feature = document.getElementById("feature").value;
+        const requirement = document.getElementById("requirement").value;
+        const priority = document.getElementById("priority").value;
+
+        const res = await fetch("http://localhost:5000/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ feature, requirement, priority }),
+        });
+
+        const data = await res.json();
+        document.getElementById("result").classList.remove("hidden");
+        const output = document.getElementById("stepsOutput");
+        output.innerHTML = data.steps.map((s) => `• ${s}`).join("<br>");
+      }
+    </script>
+  </body>
+</html>

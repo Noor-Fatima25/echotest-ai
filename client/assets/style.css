@@ -1,0 +1,48 @@
+/* Custom "Echo" Blue Accents */
+:root {
+    --primary-blue: #3b82f6;
+    --dark-slate: #0f172a;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Card Hover Effects for the Dashboard */
+.stat-card {
+    transition: transform 0.2s ease, shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar for the Repository Table */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Glowing effect for the AI Generator button */
+.btn-ai-glow {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+    transition: all 0.3s ease;
+}
+
+.btn-ai-glow:hover {
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.6);
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Repository | EchoTest AI</title>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <nav class="bg-slate-900 text-white p-4 shadow-lg">
+      <div class="max-w-6xl mx-auto flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-tight">
+          EchoTest <span class="text-blue-400">AI</span>
+        </div>
+        <div class="space-x-8 font-medium">
+          <a href="index.html" class="hover:text-blue-400 transition"
+            >Dashboard</a
+          >
+          <a href="generator.html" class="hover:text-blue-400 transition"
+            >AI Generator</a
+          >
+          <a href="repository.html" class="hover:text-blue-400 transition"
+            >Repository</a
+          >
+        </div>
+      </div>
+    </nav>
+    <main class="max-w-6xl mx-auto p-8">
+      <h1 class="text-3xl font-bold mb-8">Test Case Repository</h1>
+      <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full text-left">
+          <thead class="bg-slate-100 border-b">
+            <tr>
+              <th class="p-4 font-bold">Feature</th>
+              <th class="p-4 font-bold">Priority</th>
+              <th class="p-4 font-bold">Expected Result</th>
+            </tr>
+          </thead>
+          <tbody id="repoTable">
+            <!-- Rows will load here -->
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <script>
+      fetch("http://localhost:5000/api/repository")
+        .then((res) => res.json())
+        .then((data) => {
+          const table = document.getElementById("repoTable");
+          table.innerHTML = data
+            .map(
+              (item) => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="p-4 font-medium">${item.feature}</td>
+                        <td class="p-4">
+                            <span class="px-2 py-1 rounded text-xs font-bold ${item.priority === "High" ? "bg-red-100 text-red-600" : "bg-gray-100 text-gray-600"}">
+                                ${item.priority}
+                            </span>
+                        </td>
+                        <td class="p-4 text-gray-600 text-sm">${item.expectedResult}</td>
+                    </tr>
+                `,
+            )
+            .join("");
+        });
+    </script>
+  </body>
+</html>
